@@ -38,7 +38,7 @@ jobs:
           "$llvm/clang-cl.exe" --version
           cygpath -w "$llvm" >> "$GITHUB_PATH"
 
-      # Every SIMD tier of the runner (SSE2/AVX2/AVX-512) against the C kernels on random data.
+      # Every SIMD tier of the runner (SSE2/AVX2/AVX-512 or NEON) against the C kernels on random data.
       - name: Kernel test
         shell: bash
         run: |
