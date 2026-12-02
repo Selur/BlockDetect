@@ -46,7 +46,10 @@ if cpu == 'x86_64'
       pic : true
     )
   endforeach
+elif cpu == 'aarch64'
+  sources += 'src/core/kernels_neon.cpp'  # NEON is part of the AArch64 base set: no extra flags
 endif
+kernel_extra = cpu == 'aarch64' ? ['src/core/kernels_neon.cpp'] : []
 
 if host_machine.system() == 'windows'
   windows = import('windows')
@@ -78,7 +81,7 @@ shared_module('BlockDetect', sources,
 
 # Every SIMD tier against the C reference on random data (meson test); not part of wheel builds.
 if not get_option('python_package')
-  kernel_test = executable('kernel_test', ['test/kernel_test.cpp', 'src/core/cpu.cpp', 'src/core/kernels_c.cpp'],
+  kernel_test = executable('kernel_test', ['test/kernel_test.cpp', 'src/core/cpu.cpp', 'src/core/kernels_c.cpp'] + kernel_extra,
     include_directories : incs,
     link_with : simd_libs,
     install : false

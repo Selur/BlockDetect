@@ -107,11 +107,7 @@ void VS_CC create(const VSMap* in, VSMap* out, void*, VSCore* core, const VSAPI*
     d->p = buildParams(VsArgs(in, vsapi));
     const KernelTable* k = nullptr;
     Isa isa;
-    if (!selectKernels(d->p.opt, &k, &isa)) {
-      static const char* const need[4] = {"", "SSE2", "AVX2", "AVX512F"};
-      throw std::runtime_error("opt=" + std::to_string(d->p.opt) + " requires " +
-                               need[d->p.opt > 0 && d->p.opt < 4 ? d->p.opt : 0] + ".");
-    }
+    if (!selectKernels(d->p.opt, &k, &isa)) throw std::runtime_error(optError(d->p.opt));
     const bool rgb = vf.colorFamily == cfRGB;
     const int nplanes = vf.numPlanes;
     std::vector<bool> use(size_t(nplanes), d->p.planes.empty());

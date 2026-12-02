@@ -75,7 +75,7 @@ for fmt in formats:
         check(prefix in ref[0], '%s %s: %s missing' % (fmt.name, kwargs, prefix))
         check(('block_period_' + prefix[-1] + '_h' in ref[0]) == bool(kwargs.get('offsets')),
               '%s %s: offset properties' % (fmt.name, kwargs))
-        for opt in (-1, 1, 2, 3):
+        for opt in (-1, 1, 2, 3, 4):
             if not available(opt, clip):
                 continue
             got = props(core.blockdetect.BlockDetect(clip, opt=opt, **kwargs))
@@ -99,7 +99,7 @@ for mode in (0, 1):
 print('grid checks done')
 
 for bad in ({'period_min': 1}, {'period_max': 65}, {'period_min': 9, 'period_max': 8}, {'mode': 2}, {'flat': 0.0},
-            {'planes': [3]}, {'planes': [0, 0]}, {'opt': 4}):
+            {'planes': [3]}, {'planes': [0, 0]}, {'opt': 5}):
     try:
         core.blockdetect.BlockDetect(synthetic(vs.YUV420P8), **bad).get_frame(0)
         check(False, 'accepted %s' % bad)

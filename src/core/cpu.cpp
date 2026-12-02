@@ -85,6 +85,13 @@ bool selectKernels(int opt, const KernelTable** table, Isa* isa) {
     default:
       return false;
   }
+#elif defined(BD_NEON)
+  if (opt == -1 || opt == 4) {  // NEON is part of the AArch64 base set
+    *table = &kernelsNEON();
+    *isa = Isa::NEON;
+    return true;
+  }
+  return false;
 #else
   if (opt == -1) {
     *table = &kernelsC();

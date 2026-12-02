@@ -7,11 +7,13 @@
 
 #if defined(__x86_64__) || defined(_M_X64)
 #define BD_X86 1
+#elif defined(__aarch64__) || defined(_M_ARM64)
+#define BD_NEON 1
 #endif
 
 namespace bd {
 
-enum class Isa { C, SSE2, AVX2, AVX512 };
+enum class Isa { C, SSE2, AVX2, AVX512, NEON };
 
 // acc[x] += |s[x] - s[x+1]| / activity(x) for x in [3, w - 4); row holds one image row.
 template <typename T>
@@ -52,9 +54,11 @@ const KernelTable& kernelsC();
 const KernelTable& kernelsSSE2();
 const KernelTable& kernelsAVX2();
 const KernelTable& kernelsAVX512();
+#elif defined(BD_NEON)
+const KernelTable& kernelsNEON();
 #endif
 
-// The kernels for opt (-1 = best available); false if the CPU lacks the instruction set.
+// The kernels for opt (-1 = best available, 0 C, 1 SSE2, 2 AVX2, 3 AVX-512, 4 NEON); false if the CPU lacks it.
 bool selectKernels(int opt, const KernelTable** table, Isa* isa);
 
 }  // namespace bd

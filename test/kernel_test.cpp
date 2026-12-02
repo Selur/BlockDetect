@@ -71,14 +71,15 @@ int compare(const KernelTable& ref, const KernelTable& k, const char* name, int 
 int main() {
   const KernelTable& ref = kernelsC();
   int bad = 0, tested = 0;
-  for (int opt = 1; opt <= 3; opt++) {
+  for (int opt = 1; opt <= 4; opt++) {
     const KernelTable* k = nullptr;
     Isa isa;
     if (!selectKernels(opt, &k, &isa)) {
       std::printf("opt=%d not available on this CPU\n", opt);
       continue;
     }
-    const char* name = opt == 1 ? "SSE2" : opt == 2 ? "AVX2" : "AVX-512";
+    static const char* const names[5] = {"C", "SSE2", "AVX2", "AVX-512", "NEON"};
+    const char* name = names[opt];
     bad += compare<uint8_t>(ref, *k, name, 8);
     for (int bits : {10, 12, 16}) bad += compare<uint16_t>(ref, *k, name, bits);
     bad += compare<float>(ref, *k, name, 32);

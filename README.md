@@ -47,6 +47,7 @@ blockdetect.BlockDetect(vnode clip[, int period_min, int period_max, int[] plane
     1: Use SSE2 code.\
     2: Use AVX2 code.\
     3: Use AVX-512 code.\
+    4: Use NEON code (ARM64).\
     Default: -1.
 
 - offsets\

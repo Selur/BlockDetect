@@ -151,10 +151,7 @@ AVSValue __cdecl Create(AVSValue a, void*, IScriptEnvironment* env) {
   }
   const KernelTable* k = nullptr;
   Isa isa;
-  if (!selectKernels(p.opt, &k, &isa)) {
-    static const char* const need[4] = {"", "SSE2", "AVX2", "AVX512F"};
-    env->ThrowError("BlockDetect: opt=%d requires %s.", p.opt, need[p.opt > 0 && p.opt < 4 ? p.opt : 0]);
-  }
+  if (!selectKernels(p.opt, &k, &isa)) env->ThrowError("%s", optError(p.opt).c_str());
   return new BlockDetectAvs(child, p, *k, env);
 }
 
